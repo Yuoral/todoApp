@@ -1,0 +1,10 @@
+const invoke = (channel, data) => window.electron.ipcRenderer.invoke(channel, data)
+
+export const getWeek = (weekStart, includeCompleted = false) => invoke('tasks:getWeek', { weekStart, includeCompleted })
+export const getRange = (rangeStart, rangeEnd, includeCompleted = false) => invoke('tasks:getRange', { rangeStart, rangeEnd, includeCompleted })
+export const getSubtasks = (parentId) => invoke('tasks:getSubtasks', { parentId })
+export const createTask = (data) => invoke('tasks:create', data)
+export const getOne = (id) => invoke('tasks:getOne', { id })
+export const updateTask = (data) => invoke('tasks:update', data)
+export const completeTask = (id) => invoke('tasks:complete', { id })
+export const deleteTask = (id) => invoke('tasks:delete', { id })
